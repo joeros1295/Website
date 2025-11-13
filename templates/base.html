@@ -1,0 +1,56 @@
+{%- macro nav_link(endpoint, text) -%}
+<a href="{{ url_for(endpoint) }}">{{ text }}</a>
+{%- endmacro -%}
+
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Loan Manager | {% block title %}{% endblock %}</title>
+<link href="https://www.google.com/search?q=https://fonts.googleapis.com/css2%3Ffamily%3DInter:wght%40400%3B500%3B600%3B700%3B800%26display%3Dswap" rel="stylesheet">
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<header class="navbar">
+    <div class="nav-content">
+        <div class="logo">
+            <a href="{{ url_for('index') }}">Loan Manager</a>
+        </div>
+
+        <div class="nav-links">
+            {% if g.user %}
+                <!-- Displayed when a user IS logged in -->
+                <span>Hello, **{{ g.user.username }}**</span>
+                {{ nav_link('index', 'Dashboard') }}
+
+                <!-- LOGOUT FORM/BUTTON -->
+                <form action="{{ url_for('logout') }}" method="post" style="display:inline;">
+                    <button type="submit" class="btn logout-btn">Logout</button>
+                </form>
+            {% else %}
+                <!-- Displayed when no user is logged in -->
+                {{ nav_link('login', 'Login') }}
+                {{ nav_link('register', 'Register') }}
+            {% endif %}
+        </div>
+    </div>
+</header>
+
+<main class="container">
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+            {% for category, message in messages %}
+                <div class="flash-message {{ category }}">{{ message }}</div>
+            {% endfor %}
+        {% endif %}
+    {% endwith %}
+
+    {% block content %}{% endblock %}
+</main>
+
+
+</body>
+</html>

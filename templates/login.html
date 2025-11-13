@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+
+{% block title %}User Login{% endblock %}
+
+{% block content %}
+
+<div class="auth-container">
+<div class="auth-card">
+<h2>Welcome Back!</h2>
+<p class="text-center" style="color: #6b7280; margin-bottom: 30px;">Please sign in to access your loan records.</p>
+
+    <form method="POST" action="{{ url_for('login') }}">
+        <label for="username">Username</label>
+        <input type="text" name="username" id="username" required>
+
+        <label for="password">Password</label>
+        <input type="password" name="password" id="password" required>
+
+        <button type="submit" class="btn btn-primary">Log In</button>
+    </form>
+
+    <p style="margin-top: 30px; font-size: 0.9rem;">
+        Don't have an account?
+        <a href="{{ url_for('register') }}" style="color: #3b82f6; text-decoration: none; font-weight: 600;">Register here</a>
+    </p>
+</div>
+
+
+</div>
+{% endblock %}
